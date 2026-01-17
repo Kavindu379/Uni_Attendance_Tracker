@@ -4,12 +4,12 @@ import kotlinx.coroutines.flow.Flow
 
 class AttendanceHistoryRepository(private val attendanceRecordDao: AttendanceRecordDao) {
 
-    fun getRecordsForSubject(subjectId: Int): Flow<List<AttendanceRecord>> {
-        return attendanceRecordDao.getRecordsForSubject(subjectId)
+    fun getRecordsWithSubjectForSubject(subjectId: Int): Flow<List<AttendanceRecordWithSubject>> {
+        return attendanceRecordDao.getRecordsWithSubjectForSubject(subjectId)
     }
 
-    fun getAllRecords(): Flow<List<AttendanceRecord>> {
-        return attendanceRecordDao.getAllRecords()
+    fun getAllRecordsWithSubject(): Flow<List<AttendanceRecordWithSubject>> {
+        return attendanceRecordDao.getAllRecordsWithSubject()
     }
 
     suspend fun insertRecord(record: AttendanceRecord) {

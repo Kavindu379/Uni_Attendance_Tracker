@@ -11,6 +11,9 @@ interface SubjectDao {
     @Query("SELECT * FROM subjects ORDER BY name ASC")
     fun getAllSubjects(): Flow<List<Subject>>
 
+    @Query("SELECT * FROM subjects WHERE id = :id")
+    fun getSubjectById(id: Int): Flow<Subject>
+
     @Upsert
     suspend fun upsertSubject(subject: Subject)
 

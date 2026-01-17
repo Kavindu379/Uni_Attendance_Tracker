@@ -4,7 +4,6 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -48,7 +47,7 @@ class SubjectAdapter(
                     binding.tvClassesNeeded.visibility = View.GONE
                 } else {
                     binding.tvEligibilityStatus.text = "Eligible (At Risk)"
-                    binding.tvEligibilityStatus.setTextColor(Color.parseColor("#FFC107")) // Amber
+                    binding.tvEligibilityStatus.setTextColor(Color.parseColor("#FFC107"))
                     binding.tvClassesNeeded.visibility = View.VISIBLE
                     binding.tvClassesNeeded.text = "Cannot miss the next class"
                 }

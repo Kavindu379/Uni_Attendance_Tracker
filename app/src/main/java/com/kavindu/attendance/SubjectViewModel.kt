@@ -10,6 +10,8 @@ class SubjectViewModel(private val repository: SubjectRepository) : ViewModel() 
 
     val allSubjects = repository.allSubjects.asLiveData()
 
+    fun getSubjectById(id: Int) = repository.getSubjectById(id).asLiveData()
+
     fun insert(subject: Subject) = viewModelScope.launch {
         repository.insert(subject)
     }

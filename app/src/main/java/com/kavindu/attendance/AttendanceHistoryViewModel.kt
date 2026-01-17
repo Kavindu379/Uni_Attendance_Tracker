@@ -8,9 +8,9 @@ import kotlinx.coroutines.launch
 
 class AttendanceHistoryViewModel(private val repository: AttendanceHistoryRepository) : ViewModel() {
 
-    fun getRecordsForSubject(subjectId: Int) = repository.getRecordsForSubject(subjectId).asLiveData()
+    fun getRecordsWithSubjectForSubject(subjectId: Int) = repository.getRecordsWithSubjectForSubject(subjectId).asLiveData()
 
-    fun getAllRecords() = repository.getAllRecords().asLiveData()
+    fun getAllRecordsWithSubject() = repository.getAllRecordsWithSubject().asLiveData()
 
     fun insert(record: AttendanceRecord) = viewModelScope.launch {
         repository.insertRecord(record)
