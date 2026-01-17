@@ -4,13 +4,11 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.kavindu.attendance.Subject
-import com.kavindu.attendance.SubjectDao
 
-// FIX: Add "exportSchema = false" to stop the warning/error
-@Database(entities = [Subject::class], version = 1, exportSchema = false)
+@Database(entities = [Subject::class, AttendanceRecord::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun dao(): SubjectDao
+    abstract fun subjectDao(): SubjectDao
+    abstract fun attendanceRecordDao(): AttendanceRecordDao
 
     companion object {
         @Volatile
@@ -23,7 +21,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "attendance_db"
                 )
-                    .fallbackToDestructiveMigration() // OPTIONAL: Helps prevent crashes if you change columns later
+                    .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance
                 instance

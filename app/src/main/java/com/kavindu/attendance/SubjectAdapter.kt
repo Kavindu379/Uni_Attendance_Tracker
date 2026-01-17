@@ -1,7 +1,10 @@
 package com.kavindu.attendance
 
+import android.graphics.Color
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -31,6 +34,37 @@ class SubjectAdapter(
             }
             binding.tvPercentage.text = "${"%.1f".format(percentage)}%"
             binding.progressBar.progress = percentage.toInt()
+
+            // Eligibility Logic
+            if (percentage >= 80) {
+                val percentageAfterMissingOne = if (subject.totalClasses + 1 > 0) {
+                    (subject.attendedClasses.toFloat() / (subject.totalClasses + 1).toFloat()) * 100
+                } else {
+                    0f
+                }
+                if (percentageAfterMissingOne >= 80) {
+                    binding.tvEligibilityStatus.text = "Eligible"
+                    binding.tvEligibilityStatus.setTextColor(Color.GREEN)
+                    binding.tvClassesNeeded.visibility = View.GONE
+                } else {
+                    binding.tvEligibilityStatus.text = "Eligible (At Risk)"
+                    binding.tvEligibilityStatus.setTextColor(Color.parseColor("#FFC107")) // Amber
+                    binding.tvClassesNeeded.visibility = View.VISIBLE
+                    binding.tvClassesNeeded.text = "Cannot miss the next class"
+                }
+            } else {
+                binding.tvEligibilityStatus.text = "Not Eligible"
+                binding.tvEligibilityStatus.setTextColor(Color.RED)
+                binding.tvClassesNeeded.visibility = View.VISIBLE
+
+                val classesNeeded = (0.80 * subject.totalClasses - subject.attendedClasses) / 0.20
+                val roundedClassesNeeded = kotlin.math.ceil(classesNeeded).toInt()
+                if (roundedClassesNeeded > 0) {
+                    binding.tvClassesNeeded.text = "Attend the next $roundedClassesNeeded classes to be eligible"
+                } else {
+                    binding.tvClassesNeeded.visibility = View.GONE
+                }
+            }
 
             binding.btnPresent.setOnClickListener {
                 onPresentClick(subject)

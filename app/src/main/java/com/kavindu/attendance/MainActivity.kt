@@ -14,7 +14,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var adapter: SubjectAdapter
     private val subjectViewModel: SubjectViewModel by viewModels {
-        SubjectViewModelFactory((application as AttendanceApplication).repository)
+        SubjectViewModelFactory((application as AttendanceApplication).subjectRepository)
+    }
+    private val attendanceHistoryViewModel: AttendanceHistoryViewModel by viewModels {
+        AttendanceHistoryViewModelFactory((application as AttendanceApplication).attendanceHistoryRepository)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,12 +32,14 @@ class MainActivity : AppCompatActivity() {
                     totalClasses = subject.totalClasses + 1
                 )
                 subjectViewModel.insert(updatedSubject)
+                attendanceHistoryViewModel.insert(AttendanceRecord(subjectId = subject.id, date = System.currentTimeMillis(), status = "Present"))
             },
             onAbsentClick = { subject ->
                 val updatedSubject = subject.copy(
                     totalClasses = subject.totalClasses + 1
                 )
                 subjectViewModel.insert(updatedSubject)
+                attendanceHistoryViewModel.insert(AttendanceRecord(subjectId = subject.id, date = System.currentTimeMillis(), status = "Absent"))
             },
             onUndoPresentClick = { subject ->
                 if (subject.attendedClasses > 0 && subject.totalClasses > 0) {
@@ -57,10 +62,8 @@ class MainActivity : AppCompatActivity() {
                 showDeleteDialog(subject)
             },
             onItemClick = { subject ->
-                val intent = Intent(this, SubjectDetailsActivity::class.java).apply {
-                    putExtra("subjectName", subject.name)
-                    putExtra("attendedClasses", subject.attendedClasses)
-                    putExtra("totalClasses", subject.totalClasses)
+                val intent = Intent(this, AttendanceHistoryActivity::class.java).apply {
+                    putExtra("subjectId", subject.id)
                 }
                 startActivity(intent)
             }
@@ -75,6 +78,11 @@ class MainActivity : AppCompatActivity() {
 
         binding.fabAdd.setOnClickListener {
             showAddSubjectDialog()
+        }
+
+        binding.viewHistoryButton.setOnClickListener {
+            val intent = Intent(this, AttendanceHistoryActivity::class.java)
+            startActivity(intent)
         }
     }
 
